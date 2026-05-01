@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project | Team Task Manager</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="project">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <p class="eyebrow">Team Task Manager</p>
+          <h1>Projects</h1>
+        </div>
+        <div id="sidebar-projects" class="sidebar-list"></div>
+      </aside>
+
+      <div class="app-body">
+        <header class="topbar">
+          <div>
+            <a class="back-link" href="/pages/dashboard.html">Back to dashboard</a>
+            <h2 id="project-title">Project</h2>
+            <p id="project-meta" class="topbar-copy">Project details and task execution.</p>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="user-chip">
+              <span id="user-name">User</span>
+              <span id="user-role" class="role-badge">Role</span>
+            </div>
+            <button id="logout-button" class="button button-secondary" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content-stack">
+          <div id="project-message" class="form-message hidden" aria-live="polite"></div>
+
+          <section class="layout-grid">
+            <div id="member-panel" class="panel hidden">
+              <div class="panel-header">
+                <div>
+                  <h3>Members</h3>
+                  <p>Admins can add or remove project access here.</p>
+                </div>
+              </div>
+
+              <form id="member-form" class="stack-md">
+                <label class="form-field">
+                  <span>Add member</span>
+                  <select name="userId" id="member-user-select" required>
+                    <option value="">Select a user</option>
+                  </select>
+                </label>
+                <button type="submit" class="button button-primary">Add member</button>
+              </form>
+
+              <div id="member-list" class="member-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Project summary</h3>
+                  <p>Current membership and workload for this project.</p>
+                </div>
+              </div>
+
+              <div id="project-summary" class="summary-list"></div>
+            </div>
+          </section>
+
+          <section id="task-editor-panel" class="panel hidden">
+            <div class="panel-header">
+              <div>
+                <h3 id="task-form-title">Create task</h3>
+                <p>Admins can assign and manage tasks within this project.</p>
+              </div>
+            </div>
+
+            <form id="task-form" class="stack-lg">
+              <input type="hidden" name="taskId" id="task-id" />
+
+              <div class="form-grid">
+                <label class="form-field">
+                  <span>Title</span>
+                  <input type="text" name="title" id="task-title" placeholder="Task title" required />
+                </label>
+
+                <label class="form-field">
+                  <span>Assigned user</span>
+                  <select name="assignedTo" id="task-assigned-to" required>
+                    <option value="">Select a user</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="form-field">
+                <span>Description</span>
+                <textarea
+                  name="description"
+                  id="task-description"
+                  rows="4"
+                  placeholder="Describe the expected outcome"
+                ></textarea>
+              </label>
+
+              <div class="form-grid">
+                <label class="form-field">
+                  <span>Status</span>
+                  <select name="status" id="task-status" required>
+                    <option value="todo">To do</option>
+                    <option value="in-progress">In progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Due date</span>
+                  <input type="date" name="dueDate" id="task-due-date" required />
+                </label>
+              </div>
+
+              <div class="inline-actions">
+                <button type="submit" class="button button-primary" id="task-submit-button">
+                  Save task
+                </button>
+                <button type="button" id="task-cancel-button" class="button button-secondary hidden">
+                  Cancel edit
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Task filters</h3>
+                <p>Filter tasks by assignee, status, or overdue state.</p>
+              </div>
+            </div>
+
+            <form id="project-filter-form" class="filter-grid">
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status" id="project-status-filter">
+                  <option value="">All statuses</option>
+                  <option value="todo">To do</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Assigned user</span>
+                <select name="assignedTo" id="project-user-filter">
+                  <option value="">All users</option>
+                </select>
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" name="overdue" />
+                <span>Only overdue tasks</span>
+              </label>
+
+              <div class="filter-actions">
+                <button type="submit" class="button button-primary">Apply filters</button>
+                <button type="button" id="project-reset-filters" class="button button-secondary">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Project tasks</h3>
+                <p>Members can update the status of tasks assigned to them.</p>
+              </div>
+            </div>
+            <div id="project-task-table"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/project.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+
+> team-task-manager@1.0.0 start
+> node server.js
+
+◇ injected env (5) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Could not connect to configured MongoDB at mongodb://127.0.0.1:27017/team-task-manager. Using local in-memory MongoDB instead.
+MongoDB connected
+Team Task Manager running on port 3000

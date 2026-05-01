@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Team Task Manager</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <p class="eyebrow">Team Task Manager</p>
+          <h1>Projects</h1>
+        </div>
+        <div id="sidebar-projects" class="sidebar-list"></div>
+      </aside>
+
+      <div class="app-body">
+        <header class="topbar">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="topbar-copy">Track delivery health across your accessible projects.</p>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="user-chip">
+              <span id="user-name">User</span>
+              <span id="user-role" class="role-badge">Role</span>
+            </div>
+            <button id="logout-button" class="button button-secondary" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content-stack">
+          <div id="dashboard-message" class="form-message hidden" aria-live="polite"></div>
+
+          <section class="stats-grid" aria-label="Task summary">
+            <article class="stat-card">
+              <span>Total tasks</span>
+              <strong id="stat-total">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Completed</span>
+              <strong id="stat-completed">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Pending</span>
+              <strong id="stat-pending">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Overdue</span>
+              <strong id="stat-overdue">0</strong>
+            </article>
+          </section>
+
+          <section class="layout-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Project overview</h3>
+                  <p>Open a project to manage tasks and members.</p>
+                </div>
+              </div>
+              <div id="project-summary-grid" class="project-grid"></div>
+            </div>
+
+            <div id="admin-project-panel" class="panel hidden">
+              <div class="panel-header">
+                <div>
+                  <h3>Create project</h3>
+                  <p>Admins can add new delivery streams here.</p>
+                </div>
+              </div>
+
+              <form id="project-form" class="stack-md">
+                <label class="form-field">
+                  <span>Project name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Example: Mobile Website Refresh"
+                    required
+                  />
+                </label>
+                <button type="submit" class="button button-primary">Create project</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Task filters</h3>
+                <p>Use API-backed filters to focus the task list.</p>
+              </div>
+            </div>
+
+            <form id="dashboard-filter-form" class="filter-grid">
+              <label class="form-field">
+                <span>Status</span>
+                <select name="status" id="dashboard-status-filter">
+                  <option value="">All statuses</option>
+                  <option value="todo">To do</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Assigned user</span>
+                <select name="assignedTo" id="dashboard-user-filter">
+                  <option value="">All users</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Project</span>
+                <select name="projectId" id="dashboard-project-filter">
+                  <option value="">All projects</option>
+                </select>
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" name="overdue" />
+                <span>Only overdue tasks</span>
+              </label>
+
+              <div class="filter-actions">
+                <button type="submit" class="button button-primary">Apply filters</button>
+                <button type="button" id="dashboard-reset-filters" class="button button-secondary">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Tasks</h3>
+                <p>Recent work across your available projects.</p>
+              </div>
+            </div>
+            <div id="dashboard-task-table"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

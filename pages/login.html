@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Team Task Manager</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-page" data-page="login">
+    <main class="auth-card">
+      <div class="auth-brand">
+        <p class="eyebrow">Team Task Manager</p>
+        <h1>Sign in</h1>
+        <p class="auth-copy">Manage projects, members, and delivery deadlines from one place.</p>
+      </div>
+
+      <div id="auth-message" class="form-message hidden" aria-live="polite"></div>
+
+      <form id="login-form" class="stack-lg">
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@company.com" required />
+        </label>
+
+        <label class="form-field">
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required />
+        </label>
+
+        <button type="submit" class="button button-primary button-block">Login</button>
+      </form>
+
+      <p class="auth-footer">
+        Need an account?
+        <a href="/pages/signup.html">Create one</a>
+      </p>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

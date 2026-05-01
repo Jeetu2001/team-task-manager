@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup | Team Task Manager</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-page" data-page="signup">
+    <main class="auth-card auth-card-wide">
+      <div class="auth-brand">
+        <p class="eyebrow">Team Task Manager</p>
+        <h1>Create account</h1>
+        <p class="auth-copy">Members can join projects. Admins can create projects and manage assignments.</p>
+      </div>
+
+      <div id="auth-message" class="form-message hidden" aria-live="polite"></div>
+
+      <form id="signup-form" class="stack-lg">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your full name" required />
+          </label>
+
+          <label class="form-field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@company.com" required />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Minimum 6 characters" required />
+          </label>
+
+          <label class="form-field">
+            <span>Role</span>
+            <select name="role" id="role-select" required>
+              <option value="Member">Member</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="admin-secret-field" class="form-field hidden">
+          <span>Admin registration secret</span>
+          <input
+            type="password"
+            name="adminSecret"
+            id="admin-secret-input"
+            placeholder="Required for admin signup"
+          />
+        </label>
+
+        <button type="submit" class="button button-primary button-block">Create account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already registered?
+        <a href="/pages/login.html">Sign in</a>
+      </p>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>
